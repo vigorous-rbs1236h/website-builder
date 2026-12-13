@@ -1,0 +1,236 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RBS-STUDIO | Website Builder</title>
+
+    <link rel="stylesheet"
+          href="static\css/dashboard.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <span>RBS-STUDIO</span>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="/" class="nav-link active">
+                <span>▦</span> Website Builder
+            </a>
+
+            <a href="#company" class="nav-link">
+                <span>▣</span> Company Details
+            </a>
+
+            <a href="#services" class="nav-link">
+                <span>◈</span> Services
+            </a>
+
+            <a href="#contact" class="nav-link">
+                <span>✉</span> Contact Details
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <strong>Need help?</strong>
+                <p>Fill in your details and generate your website.</p>
+            </div>
+            <p class="sidebar-footer">RBS-STUDIO Website Builder</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Website Builder</span>
+            </div>
+            <div class="profile">
+                <div class="profile-avatar">N</div>
+                <span>Admin</span>
+            </div>
+        </div>
+
+
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">WEBSITE GENERATOR</p>
+                <h1>Create your professional website.</h1>
+                <p class="welcome-description">
+                    Enter your business information and let Northstar
+                    build your website automatically.
+                </p>
+            </div>
+
+            <div class="welcome-icon">✦</div>
+        </section>
+
+
+        {% if message %}
+        <div class="success">
+            <span>✓</span> {{ message }}
+        </div>
+        {% endif %}
+
+
+        <form action="/generate" method="POST">
+
+            <!-- COMPANY SECTION -->
+            <section class="form-card" id="company">
+
+                <div class="section-heading">
+                    <div class="section-icon blue">01</div>
+                    <div>
+                        <h2>Company Information</h2>
+                        <p>Tell us about your business.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <label class="full-width">
+                        Company Name
+                        <input type="text" name="company" required
+                               placeholder="ABC Technologies">
+                    </label>
+
+                    <label class="full-width">
+                        Website Heading
+                        <input type="text" name="heading" required
+                               placeholder="Build something amazing">
+                    </label>
+
+                    <label class="full-width">
+                        Company Description
+                        <textarea name="description" required
+                                  placeholder="Tell us about your company"></textarea>
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- SERVICES SECTION -->
+            <section class="form-card" id="services">
+
+                <div class="section-heading">
+                    <div class="section-icon purple">02</div>
+                    <div>
+                        <h2>Our Services</h2>
+                        <p>Describe the services your company provides.</p>
+                    </div>
+                </div>
+
+                <label>
+                    Services List
+                    <textarea name="services" required
+                              class="services-input"
+                              placeholder="Web Development | We build modern websites.
+Digital Marketing | We help businesses grow.
+Consulting | We provide business solutions."></textarea>
+                </label>
+
+                <div class="info-note">
+                    <span>ⓘ</span>
+                    Enter one service per line. Separate the title and
+                    description using the | symbol.
+                </div>
+
+            </section>
+
+
+            <!-- CONTACT SECTION -->
+            <section class="form-card" id="contact">
+
+                <div class="section-heading">
+                    <div class="section-icon green">03</div>
+                    <div>
+                        <h2>Contact Information</h2>
+                        <p>Give visitors a way to reach your business.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <label>
+                        Email Address
+                        <input type="email" name="email" required
+                               placeholder="hello@example.com">
+                    </label>
+
+                    <label>
+                        Phone Number
+                        <input type="text" name="phone" required
+                               placeholder="+91 00000 00000">
+                    </label>
+
+                    <label>
+                        LinkedIn URL
+                        <input type="url" name="linkedin"
+                               placeholder="https://www.linkedin.com/">
+                    </label>
+
+                    <label>
+                        GitHub URL
+                        <input type="url" name="github"
+                               placeholder="https://github.com/">
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+                <p>Your information will be used to generate your website.</p>
+
+                <button type="submit">
+                    Generate My Website <span>→</span>
+                </button>
+            </div>
+
+        </form>
+
+
+        {% if preview %}
+        <div class="preview-card">
+            <div>
+                <strong>Your website is ready!</strong>
+                <p>Open your generated website to see the result.</p>
+            </div>
+
+            <a href="/preview" target="_blank">
+                View Website ↗
+            </a>
+        </div>
+        {% endif %}
+
+        <footer>
+            © 2026 Northstar Website Builder. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
